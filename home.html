@@ -591,7 +591,7 @@ try {
       leaving=true;clearTimeout(writeTimer);
       if(unsubscribeSnapshot)unsubscribeSnapshot();
       await signOut(auth);
-      location.replace('login.html');
+      location.replace('index.html');
     } catch(error) { leaving=false;console.error('Firebase sign-out failed:',error);alert('Could not log out. Please try again.'); }
   };
 
