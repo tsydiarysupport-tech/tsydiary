@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="TSY Diary">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
+<meta name="google-site-verification" content="h2WYefi3LRNWYhjxhXdzGf-uRi0guiJASc54TbPog4k" />
 <link rel="canonical" href="https://tsydiary.web.app/login.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TSY Diary">
@@ -126,6 +127,26 @@ body.mode-signup .signin-only{display:none !important}
 .by-email-only{display:none}
 .by-email .by-email-only{display:block}
 footer{text-align:center;color:#9aa4b3;font-size:12px;padding:0 20px 22px}
+
+/* ---------- splash screen (2.5 s) ---------- */
+.splash{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .45s ease,visibility .45s}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-logo{width:150px;height:150px;border-radius:50%;object-fit:contain;opacity:0;transform:scale(.7);animation:splashPop .7s cubic-bezier(.2,.9,.3,1.25) .1s forwards;filter:drop-shadow(0 12px 24px rgba(16,27,45,.14))}
+.splash-slogan{margin-top:18px;font-size:16px;font-weight:700;color:var(--navy);letter-spacing:.2px;text-align:center;opacity:0;transform:translateY(10px);animation:splashUp .6s ease .55s forwards}
+.splash-slogan b{color:var(--gold2)}
+.splash-bar{margin-top:26px;width:170px;height:5px;border-radius:10px;background:#eef1f6;overflow:hidden;opacity:0;animation:splashUp .4s ease .75s forwards}
+.splash-bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--gold2));animation:splashFill 1.7s cubic-bezier(.4,0,.2,1) .8s forwards}
+.splash-dots{margin-top:12px;display:flex;gap:6px;opacity:0;animation:splashUp .4s ease .75s forwards}
+.splash-dots span{width:7px;height:7px;border-radius:50%;background:var(--navy);animation:splashDot 1s ease-in-out infinite}
+.splash-dots span:nth-child(2){animation-delay:.15s;background:var(--gold2)}
+.splash-dots span:nth-child(3){animation-delay:.3s}
+.splash-copy{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;font-size:10.5px;color:#9aa4b5;letter-spacing:.3px}
+@keyframes splashPop{to{opacity:1;transform:scale(1)}}
+@keyframes splashUp{to{opacity:1;transform:none}}
+@keyframes splashFill{to{width:100%}}
+@keyframes splashDot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+@media(max-width:480px){.splash-logo{width:124px;height:124px}.splash-slogan{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 
 /* loader while checking an existing session */
 .loader{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50;transition:opacity .25s}
@@ -242,6 +263,14 @@ body.mode-signup .card h2{margin-bottom:14px}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-label="Loading TSY Diary">
+  <img class="splash-logo" src="logo.png" alt="TSY Diary">
+  <div class="splash-slogan">Calculate Your <b>Expense</b> Easily</div>
+  <div class="splash-bar"><i></i></div>
+  <div class="splash-dots"><span></span><span></span><span></span></div>
+  <div class="splash-copy">© 2026 TSY Diary. All rights reserved.</div>
+</div>
+<script>setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}},2500);</script>
 <div class="loader" id="loader"><div class="spinner"></div></div>
 
 <header class="nav">
