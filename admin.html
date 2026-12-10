@@ -421,7 +421,7 @@ let customers=[], directory={}, diaries={}, unsubList=null, unsubDiaries=null, u
 document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=async()=>{
   if(!confirm('Log out of the admin panel?'))return;
   if(unsubList)unsubList();if(unsubDiaries)unsubDiaries();if(unsubDetail)unsubDetail();unsubList=unsubDiaries=unsubDetail=null;
-  await signOut(auth);location.replace('login.html');
+  await signOut(auth);location.replace('index.html');
 });
 
 onAuthStateChanged(auth,user=>{
